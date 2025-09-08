@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alejandro Cañete Hajiphylakti — Portfolio</title>
+  <meta name="description" content="Portfolio de Alejandro Cañete Hajiphylakti — Desarrollador Full‑Stack (React, Node.js). Proyectos, habilidades y contacto." />
+  <meta property="og:title" content="Alejandro Cañete — Portfolio" />
+  <meta property="og:description" content="Full‑Stack Developer (React, Node.js)." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#111318;
+      --muted:#9aa3b2;
+      --text:#e8ecf1;
+      --brand:#7c5cff;
+      --brand-2:#3ec7e0;
+      --ring: 0 0 0 2px var(--brand) inset;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --shadow-soft: 0 6px 18px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{
+      font-family: Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(60vw 60vw at 80% -10%, rgba(124,92,255,.20), transparent 60%),
+        radial-gradient(40vw 40vw at -10% 20%, rgba(62,199,224,.16), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:28px;}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .nav .name{font-weight:800;letter-spacing:.3px}
+    .nav .links{display:flex;gap:14px;flex-wrap:wrap}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(62,199,224,.15));border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;font-size:13px;color:#dfe6ee}
+    .hero{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;margin-top:26px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow);}
+    .hero-card{padding:28px}
+    h1{font-size:42px;line-height:1.15;margin:6px 0 10px}
+    h2{font-size:24px;margin:0 0 14px}
+    p{margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:12px 16px;font-weight:600;border:1px solid rgba(255,255,255,.1);background:#151821}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none;color:white;box-shadow:0 10px 30px rgba(124,92,255,.25)}
+    .btn:hover{transform:translateY(-1px);transition:.2s}
+
+    section{margin-top:42px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-head h3{margin:0;font-size:20px;letter-spacing:.3px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+
+    .project{grid-column:span 6;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft)}
+    @media (max-width:900px){.project{grid-column:span 12}}
+    .project .thumb{height:180px;background:linear-gradient(135deg, rgba(124,92,255,.18), rgba(62,199,224,.18));display:flex;align-items:flex-end;justify-content:flex-start;padding:14px}
+    .project .body{padding:16px}
+    .tag{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:999px;font-size:12px;color:#dce3ea;margin-right:8px}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:8px 10px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#0f1117;font-size:13px}
+
+    .timeline{display:grid;gap:14px}
+    .titem{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015))}
+    @media (max-width:700px){.titem{grid-template-columns:1fr}}
+    .titem .when{font-weight:600;color:#cdd6e1}
+
+    footer{margin:42px 0 24px;color:var(--muted);text-align:center;font-size:14px}
+
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    .filter{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:#0f1117;cursor:pointer;font-size:13px}
+    .filter.active{outline:var(--ring)}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav">
+      <div class="name">Alejandro Cañete</div>
+      <div class="links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#formacion">Formación</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card hero-card">
+        <span class="chip">Desarrollador Full‑Stack · React · Node.js</span>
+        <h1>¡Hola! Soy Alejandro Cañete</h1>
+        <p class="muted">Construyo aplicaciones web y móviles con foco en rendimiento, DX y una UI muy cuidada. Me interesa el desarrollo end‑to‑end: desde el diseño del API hasta la experiencia de usuario.</p>
+        <div class="btns">
+          <a class="btn primary" href="assets/CV_Alejandro_Cañete.pdf" download>
+            📄 Descargar CV
+          </a>
+          <a class="btn" href="mailto:alex.caneteh@gmail.com">✉️ Contactar</a>
+          <a class="btn" href="https://www.linkedin.com/in/alejandro-canete-hajiphylakti" target="_blank" rel="noreferrer">in/ LinkedIn</a>
+          <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer"> GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="section-head">
+        <h3>Proyectos Destacados</h3>
+        <div class="filters" aria-label="Filtros de proyectos">
+          <button class="filter active" data-filter="all">Todos</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="mobile">Móvil</button>
+          <button class="filter" data-filter="backend">Backend</button>
+          <button class="filter" data-filter="qa">QA/Testing</button>
+        </div>
+      </div>
+
+      <div class="grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="habilidades">
+      <div class="section-head">
+        <h3>Habilidades</h3>
+      </div>
+      <div class="card" style="padding:16px">
+        <div class="skills">
+          <span class="skill">JavaScript (ES6+)</span>
+          <span class="skill">TypeScript</span>
+          <span class="skill">React</span>
+          <span class="skill">React Native</span>
+          <span class="skill">Node.js</span>
+          <span class="skill">Express</span>
+          <span class="skill">MongoDB</span>
+          <span class="skill">MySQL</span>
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">Git & GitHub</span>
+          <span class="skill">Docker</span>
+          <span class="skill">Jest / Testing Library</span>
+          <span class="skill">Agile & Scrum</span>
+          <span class="skill">Java</span>
+          <span class="skill">Python</span>
+          <span class="skill">PHP</span>
+          <span class="skill">C</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <div class="section-head">
+        <h3>Formación</h3>
+      </div>
+      <div class="timeline">
+        <div class="titem">
+          <div class="when">2024 — Actualidad</div>
+          <div>
+            <strong>42 Málaga</strong><br/>
+            Estudios en Programación.
+          </div>
+        </div>
+        <div class="titem">
+          <div class="when">2020 — 2022</div>
+          <div>
+            <strong>Instituto MEDAC</strong><br/>
+            Grado Superior en Desarrollo de Aplicaciones Multiplataforma.
+          </div>
+        </div>
+        <div class="titem">
+          <div class="when">2018 — 2020</div>
+          <div>
+            <strong>Centro Educativo Altair</strong><br/>
+            Grado Medio en Microinformática y Redes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="section-head">
+        <h3>Contacto</h3>
+      </div>
+      <div class="card" style="padding:16px">
+        <p class="muted">¿Tienes una oportunidad o una idea? Escríbeme y te respondo.</p>
+        <form action="https://formspree.io/f/your-id" method="POST" style="margin-top:12px">
+          <div style="display:grid;gap:10px;grid-template-columns:repeat(2,1fr)">
+            <input required name="name" placeholder="Tu nombre" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0f1117;color:var(--text)" />
+            <input required type="email" name="email" placeholder="Tu email" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0f1117;color:var(--text)" />
+          </div>
+          <textarea required name="message" placeholder="Cuéntame sobre el proyecto" rows="4" style="margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0f1117;color:var(--text);width:100%"></textarea>
+          <button class="btn primary" type="submit" style="margin-top:10px">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Alejandro Cañete Hajiphylakti · Hecho con ♥ y un poco de JavaScript</p>
+    </footer>
+  </main>
+
+  <script>
+    const projects = [
+      {
+        title: "GymStadistics (Web & App)",
+        year: 2025,
+        about: "Aplicación para seguimiento de estadísticas deportivas. Rutinas personalizadas y visualización de progreso.",
+        tags: ["web", "mobile", "backend"],
+        stack: ["React", "Node.js", "MongoDB"],
+        links: { demo: "#", repo: "#" }
+      },
+      {
+        title: "QA Automation — Prácticas en Fujitsu",
+        year: 2023,
+        about: "Automatización de pruebas para mejorar eficiencia y calidad. Mantenimiento de scripts y reporting.",
+        tags: ["qa", "backend"],
+        stack: ["Java", "Selenium", "CI"],
+        links: { demo: "#", repo: "#" }
+      },
+      {
+        title: "Motiplan (WordPress)",
+        year: 2022,
+        about: "Rediseño y optimización del sitio: mejor tiempo de carga e interacciones.",
+        tags: ["web"],
+        stack: ["WordPress", "PHP", "Performance"],
+        links: { demo: "#", repo: "#" }
+      },
+      {
+        title: "App de Gestión de Citas (Android)",
+        year: 2021,
+        about: "App nativa para gestión de citas médicas con reducción de cancelaciones.",
+        tags: ["mobile"],
+        stack: ["Android Studio", "Java"],
+        links: { demo: "#", repo: "#" }
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+
+    const renderProjects = (filter = 'all') => {
+      grid.innerHTML = '';
+      projects
+        .filter(p => filter === 'all' ? true : p.tags.includes(filter))
+        .forEach(p => {
+          const el = document.createElement('article');
+          el.className = 'project';
+          el.innerHTML = `
+            <div class="thumb">
+              <span class="tag">${p.year}</span>
+            </div>
+            <div class="body">
+              <h2 style="margin:0 0 6px">${p.title}</h2>
+              <p class="muted" style="margin-bottom:10px">${p.about}</p>
+              <div style="margin-bottom:10px">${p.stack.map(s=>`<span class='tag'>${s}</span>`).join('')}</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                ${p.links.demo ? `<a class="btn" href="${p.links.demo}" target="_blank" rel="noreferrer">Ver demo</a>` : ''}
+                ${p.links.repo ? `<a class="btn" href="${p.links.repo}" target="_blank" rel="noreferrer">Código</a>` : ''}
+              </div>
+            </div>`;
+          grid.appendChild(el);
+        });
+    };
+
+    document.querySelectorAll('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      })
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    renderProjects();
+  </script>
+</body>
+</html>
